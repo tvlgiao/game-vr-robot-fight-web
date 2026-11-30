@@ -23,6 +23,9 @@
   --rf-gap: 1rem;
   --rf-font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --rf-wordmark-size: clamp(2.5rem, 8vw, 5.5rem);
+  /* #430 QA-10: the corner controls grow with the window like the game UI (its height sets the UI scale): 16 px text and a 56 px button at 1920 × 1080. */
+  --rf-corner-text: clamp(0.75rem, min(0.84vw, 1.5vh), 1.25rem);
+  --rf-corner-size: clamp(44px, min(2.9vw, 5.2vh), 64px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -208,8 +211,8 @@ html, body {
   inset-inline-end: max(0.75rem, env(safe-area-inset-right));
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--rf-corner-size);
+  height: var(--rf-corner-size);
   padding: 0;
   border: 1px solid var(--rf-hairline);
   border-radius: var(--rf-radius);
@@ -228,12 +231,17 @@ html, body {
   display: grid;
   place-items: center;
   min-width: 44px;
-  min-height: 44px;
+  min-height: var(--rf-corner-size);
   padding: 0 0.5rem;
   color: var(--rf-text);
-  font-size: 0.75rem;
+  font-size: var(--rf-corner-text);
   opacity: 0.45;
   z-index: 2;
+}
+
+.rf-fullscreen svg {
+  width: 45%;
+  height: 45%;
 }
 
 .rf-credits:hover, .rf-credits:focus-visible { opacity: 1; }
