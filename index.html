@@ -154,7 +154,8 @@
           document.getElementById("rf-credits").setAttribute("href", code === "en" ? "credits.html#en" : "credits.html");
         }
 
-        window.RobotFightPage = { setLanguage: applyLanguage };
+        // #430 QA2-1: the in-game Fullscreen row (Plugins/WebGL/DesktopFullscreen.jslib) uses the button's own toggle, so a refusal shows the note instead of Unity's error alert.
+        window.RobotFightPage = { setLanguage: applyLanguage, toggleFullscreen: toggleFullscreen };
         applyLanguage(pickLanguage());
 
         function cappedDpr() {
@@ -234,13 +235,13 @@
 
         var config = {
           arguments: [],
-          dataUrl: "Build/4005910d789cb9c93441670936e5eb75.data.unityweb",
-          frameworkUrl: "Build/51286e10c10c64e06edf886ecdafbf62.framework.js.unityweb",
-          codeUrl: "Build/0b125016974aefc5357a5f8217e9abd3.wasm.unityweb",
+          dataUrl: "Build/1691a284e0b473b7b6c4674dc76d1121.data.unityweb",
+          frameworkUrl: "Build/9c8c71f706d30993c3e5667fe25c3c92.framework.js.unityweb",
+          codeUrl: "Build/fcddda9f3029d573f5a312f694893458.wasm.unityweb",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "Cowork Game Studio",
           productName: "Iron Jab: Robot Boxing",
-          productVersion: "1.0+1c983bdf",
+          productVersion: "1.0+7f6483a5",
           showBanner: showBanner,
           devicePixelRatio: cappedDpr(),
           autoSyncPersistentDataPath: true
@@ -278,7 +279,7 @@
         fullscreen.addEventListener("click", toggleFullscreen);
 
         var script = document.createElement("script");
-        script.src = "Build/ff3ed7ba07919a82b019e547a52a7a78.loader.js";
+        script.src = "Build/d00340b8b6e6d57f40c745299530aae3.loader.js";
         script.onerror = function () { showError(T.fileFailed + script.src); };
         script.onload = function () {
           if (typeof createUnityInstance !== "function") { showError(T.loaderBroken); return; }
