@@ -155,7 +155,9 @@
         }
 
         // #430 QA2-1: the in-game Fullscreen row (Plugins/WebGL/DesktopFullscreen.jslib) uses the button's own toggle, so a refusal shows the note instead of Unity's error alert.
-        window.RobotFightPage = { setLanguage: applyLanguage, toggleFullscreen: toggleFullscreen };
+        // #639 DS2-3: Plugins/WebGL/DesktopFullscreen.jslib hides the corner controls while the in-game menu (with its own Fullscreen and Credits rows) is open, so they never overlap its box.
+        function setChromeHidden(hidden) { document.body.classList.toggle("rf-menu-open", !!hidden); }
+        window.RobotFightPage = { setLanguage: applyLanguage, toggleFullscreen: toggleFullscreen, setChromeHidden: setChromeHidden };
         applyLanguage(pickLanguage());
 
         function cappedDpr() {
@@ -235,13 +237,13 @@
 
         var config = {
           arguments: [],
-          dataUrl: "Build/78f55693b24f5aee04283afc591799aa.data.unityweb",
-          frameworkUrl: "Build/29ad03096df0983c72002bfbcc287893.framework.js.unityweb",
-          codeUrl: "Build/7934ca297c12b98620664af30082f36f.wasm.unityweb",
+          dataUrl: "Build/9671ea60f10f03c82e3c533938dfa6ce.data.unityweb",
+          frameworkUrl: "Build/a08e5d7573a48bd591f8fa1a90128f04.framework.js.unityweb",
+          codeUrl: "Build/48524ba1b433d20ca75d39539029954c.wasm.unityweb",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "Cowork Game Studio",
           productName: "Iron Jab: Robot Boxing",
-          productVersion: "1.0+5a2f1400",
+          productVersion: "1.0+921d76ad",
           showBanner: showBanner,
           devicePixelRatio: cappedDpr(),
           autoSyncPersistentDataPath: true
@@ -279,7 +281,7 @@
         fullscreen.addEventListener("click", toggleFullscreen);
 
         var script = document.createElement("script");
-        script.src = "Build/5701020079e2d9564e7fdc6b3c9833c5.loader.js";
+        script.src = "Build/673be81ce38b00e253775bc92f9d8932.loader.js";
         script.onerror = function () { showError(T.fileFailed + script.src); };
         script.onload = function () {
           if (typeof createUnityInstance !== "function") { showError(T.loaderBroken); return; }

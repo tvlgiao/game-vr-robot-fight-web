@@ -23,9 +23,9 @@
   --rf-gap: 1rem;
   --rf-font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --rf-wordmark-size: clamp(2.5rem, 8vw, 5.5rem);
-  /* #430 QA-10: the corner controls grow with the window like the game UI (its height sets the UI scale): 16 px text and a 56 px button at 1920 × 1080. */
-  --rf-corner-text: clamp(0.75rem, min(0.84vw, 1.5vh), 1.25rem);
-  --rf-corner-size: clamp(44px, min(2.9vw, 5.2vh), 64px);
+  /* #430 QA-10, #639 DS-11: the corner controls grow with the window like the game UI (its height sets the UI scale): 18 px text and a 63 px button at 1920 × 1080 (were 16 and 56), the 12 px and 44 px floors at 1280 × 720 and below. */
+  --rf-corner-text: clamp(0.75rem, min(1vw, 1.65vh), 1.25rem);
+  --rf-corner-size: clamp(44px, min(3.3vw, 5.9vh), 72px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -245,6 +245,9 @@ html, body {
 }
 
 .rf-credits:hover, .rf-credits:focus-visible { opacity: 1; }
+
+/* #639 DS2-3: hidden while the in-game menu is open (it has its own Fullscreen and Credits rows), so they never overlap its box's corners. */
+body.rf-menu-open .rf-fullscreen, body.rf-menu-open .rf-credits { visibility: hidden; }
 
 .rf-fullscreen:hover, .rf-fullscreen:focus-visible { opacity: 1; }
 
