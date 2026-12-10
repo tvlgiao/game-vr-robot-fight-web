@@ -248,6 +248,8 @@ html, body {
 
 /* #639 DS2-3: hidden while the in-game menu is open (it has its own Fullscreen and Credits rows), so they never overlap its box's corners. */
 body.rf-menu-open .rf-fullscreen, body.rf-menu-open .rf-credits { visibility: hidden; }
+/* #680: the home screen draws its own fullscreen offer in this corner. */
+body.rf-home .rf-fullscreen { visibility: hidden; }
 
 .rf-fullscreen:hover, .rf-fullscreen:focus-visible { opacity: 1; }
 
