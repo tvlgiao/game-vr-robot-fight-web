@@ -7,11 +7,11 @@
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#0B0E14">
     <title>Iron Jab: Robot Boxing — play in your browser</title>
-    <meta id="rf-meta-description" name="description" content="Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard or a gamepad. A free preview.">
+    <meta id="rf-meta-description" name="description" content="Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. A free preview.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Iron Jab: Robot Boxing">
     <meta id="rf-og-title" property="og:title" content="Iron Jab: Robot Boxing">
-    <meta id="rf-og-description" property="og:description" content="Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard or a gamepad. A free preview.">
+    <meta id="rf-og-description" property="og:description" content="Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. A free preview.">
     <meta id="rf-og-locale" property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="vi_VN">
     <meta name="twitter:card" content="summary">
@@ -49,14 +49,6 @@
       </div>
     </div>
 
-    <div id="rf-touch" class="rf-overlay" role="dialog" aria-modal="true" aria-labelledby="rf-touch-title" hidden>
-      <div class="rf-panel">
-        <p id="rf-touch-title" class="rf-title">The game needs a keyboard or a gamepad</p>
-        <p id="rf-touch-text" class="rf-text">A touch screen cannot control the fighter. Play on a computer with a keyboard, or connect a gamepad.</p>
-        <button type="button" id="rf-touch-continue" class="rf-button">Continue anyway</button>
-      </div>
-    </div>
-
     <div id="rf-banner" class="rf-banner" role="status" aria-live="polite" hidden></div>
 
     <button type="button" id="rf-fullscreen" class="rf-fullscreen" aria-label="Fullscreen" title="Fullscreen" hidden>
@@ -78,7 +70,6 @@
         var errorPanel = document.getElementById("rf-error");
         var errorDetail = document.getElementById("rf-error-detail");
         var banner = document.getElementById("rf-banner");
-        var touch = document.getElementById("rf-touch");
         var fullscreen = document.getElementById("rf-fullscreen");
         var instance = null;
         var failed = false;
@@ -87,29 +78,25 @@
         var TEXT = {
           vi: {
             title: "Iron Jab: Robot Boxing — chơi ngay trên trình duyệt",
-            description: "Đấm bốc với robot ngay trên trình duyệt: đấm thẳng, móc, né và thủ bằng bàn phím hoặc tay cầm. Bản thử nghiệm miễn phí.",
+            description: "Đấm bốc với robot ngay trên trình duyệt: đấm thẳng, móc, né và thủ bằng bàn phím, tay cầm hoặc màn hình cảm ứng. Bản thử nghiệm miễn phí.",
             locale: "vi_VN", tagline: "Đấm bốc với robot biết đánh trả",
             loading: "Đang tải…", progress: "Tiến độ tải", errorTitle: "Không tải được trò chơi",
             errorText: "Hãy tải lại trang. Nếu vẫn lỗi, hãy dùng Chrome, Edge hoặc Firefox bản mới trên máy tính có hỗ trợ WebGL 2.",
             noWebglTitle: "Trình duyệt này chưa chạy được trò chơi",
             noWebglText: "Trò chơi cần WebGL 2. Hãy mở trang bằng Chrome, Edge hoặc Firefox bản mới trên máy tính, và bật tăng tốc phần cứng trong cài đặt trình duyệt.",
-            reload: "Tải lại trang", touchTitle: "Trò chơi cần bàn phím hoặc tay cầm",
-            touchText: "Thiết bị cảm ứng không điều khiển được võ sĩ. Hãy chơi trên máy tính có bàn phím, hoặc kết nối tay cầm.",
-            touchContinue: "Vẫn tiếp tục", fullscreen: "Toàn màn hình", fullscreenFailed: "Trình duyệt không cho bật toàn màn hình.",
+            reload: "Tải lại trang", fullscreen: "Toàn màn hình", fullscreenFailed: "Trình duyệt không cho bật toàn màn hình.",
             credits: "Ghi công",
             fileFailed: "Không tải được tệp ", loaderBroken: "Tệp tải trò chơi bị hỏng."
           },
           en: {
             title: "Iron Jab: Robot Boxing — play in your browser",
-            description: "Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard or a gamepad. A free preview.",
+            description: "Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. A free preview.",
             locale: "en_US", tagline: "Box a robot that fights back",
             loading: "Loading…", progress: "Loading progress", errorTitle: "The game could not be loaded",
             errorText: "Reload the page. If it still fails, use a recent Chrome, Edge or Firefox on a computer with WebGL 2 support.",
             noWebglTitle: "This browser cannot run the game yet",
             noWebglText: "The game needs WebGL 2. Open the page in a recent Chrome, Edge or Firefox on a computer, and turn on hardware acceleration in the browser settings.",
-            reload: "Reload page", touchTitle: "The game needs a keyboard or a gamepad",
-            touchText: "A touch screen cannot control the fighter. Play on a computer with a keyboard, or connect a gamepad.",
-            touchContinue: "Continue anyway", fullscreen: "Fullscreen", fullscreenFailed: "The browser did not allow fullscreen.",
+            reload: "Reload page", fullscreen: "Fullscreen", fullscreenFailed: "The browser did not allow fullscreen.",
             credits: "Credits",
             fileFailed: "Could not load the file ", loaderBroken: "The game loader file is corrupted."
           }
@@ -145,9 +132,6 @@
           setText("rf-error-title", errorKind === "webgl" ? T.noWebglTitle : T.errorTitle);
           setText("rf-error-text", errorKind === "webgl" ? T.noWebglText : T.errorText);
           setText("rf-reload", T.reload);
-          setText("rf-touch-title", T.touchTitle);
-          setText("rf-touch-text", T.touchText);
-          setText("rf-touch-continue", T.touchContinue);
           fullscreen.setAttribute("aria-label", T.fullscreen);
           fullscreen.title = T.fullscreen;
           setText("rf-credits", T.credits);
@@ -166,7 +150,7 @@
         }
 
         function focusGame() {
-          if (instance && touch.hidden && document.activeElement !== canvas) canvas.focus({ preventScroll: true });
+          if (instance && document.activeElement !== canvas) canvas.focus({ preventScroll: true });
         }
 
         function showError(detail, kind) {
@@ -175,7 +159,6 @@
           errorKind = kind || "load";
           loading.hidden = true;
           fullscreen.hidden = true;
-          touch.hidden = true;
           canvas.hidden = true;
           setText("rf-error-title", errorKind === "webgl" ? T.noWebglTitle : T.errorTitle);
           setText("rf-error-text", errorKind === "webgl" ? T.noWebglText : T.errorText);
@@ -193,15 +176,18 @@
           bannerTimer = setTimeout(function () { banner.hidden = true; }, 5000);
         }
 
-        function hasGamepad() {
-          var pads = navigator.getGamepads ? navigator.getGamepads() : [];
-          for (var i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) return true;
-          return false;
-        }
-
+        // #1185: the game has full touch controls (#1141), so a touch screen plays; on a touch-only device the page's corner Credits
+        // and fullscreen controls step aside (they sat on the GUARD buttons), and the in-game menu's Game tab keeps both rows.
         function touchOnly() {
           return window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(any-pointer: fine)").matches;
         }
+
+        function markTouchOnly() { document.body.classList.toggle("rf-touch-only", touchOnly()); }
+        markTouchOnly();
+        try {
+          window.matchMedia("(any-pointer: fine)").addEventListener("change", markTouchOnly);
+          window.matchMedia("(pointer: coarse)").addEventListener("change", markTouchOnly);
+        } catch (e) { }
 
         function hasWebgl2() {
           try {
@@ -216,12 +202,6 @@
           }
         }
 
-        function closeTouch() {
-          if (touch.hidden) return;
-          touch.hidden = true;
-          focusGame();
-        }
-
         document.getElementById("rf-reload").addEventListener("click", function () { location.reload(); });
 
         if (!hasWebgl2()) {
@@ -229,22 +209,15 @@
           return;
         }
 
-        if (touchOnly() && !hasGamepad()) {
-          touch.hidden = false;
-          document.getElementById("rf-touch-continue").focus();
-        }
-        document.getElementById("rf-touch-continue").addEventListener("click", closeTouch);
-        window.addEventListener("gamepadconnected", closeTouch);
-
         var config = {
           arguments: [],
-          dataUrl: "Build/07c3095c5f78b5bb3a4e4390b9bb69ee.data.unityweb",
-          frameworkUrl: "Build/09434feef44d71eb5149c4147ec19bae.framework.js.unityweb",
-          codeUrl: "Build/1902931b6bfb57f0938f4b7fce99b913.wasm.unityweb",
+          dataUrl: "Build/14ab7d7499cb537b453f2279863a237e.data.unityweb",
+          frameworkUrl: "Build/b857410e1f69d576723915a0a71df11b.framework.js.unityweb",
+          codeUrl: "Build/ae50ac2aa9ee7d268d7e32fb56ad9081.wasm.unityweb",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "Cowork Game Studio",
           productName: "Iron Jab: Robot Boxing",
-          productVersion: "1.0+389e9072",
+          productVersion: "1.0+13a7792f",
           showBanner: showBanner,
           devicePixelRatio: cappedDpr(),
           autoSyncPersistentDataPath: true
@@ -282,7 +255,7 @@
         fullscreen.addEventListener("click", toggleFullscreen);
 
         var script = document.createElement("script");
-        script.src = "Build/80ac39513596e827cd7bb6c00a89ee79.loader.js";
+        script.src = "Build/f5e3e817b65a9a3582a728aaa1ee2ccd.loader.js";
         script.onerror = function () { showError(T.fileFailed + script.src); };
         script.onload = function () {
           if (typeof createUnityInstance !== "function") { showError(T.loaderBroken); return; }

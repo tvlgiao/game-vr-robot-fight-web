@@ -248,6 +248,8 @@ html, body {
 
 /* #639 DS2-3: hidden while the in-game menu is open (it has its own Fullscreen and Credits rows), so they never overlap its box's corners. */
 body.rf-menu-open .rf-fullscreen, body.rf-menu-open .rf-credits { visibility: hidden; }
+/* #1185: on a touch-only device the touch GUARD buttons hold these corners; the in-game menu's Game tab keeps Fullscreen and Credits. */
+body.rf-touch-only .rf-fullscreen, body.rf-touch-only .rf-credits { display: none; }
 /* #680: the home screen draws its own fullscreen offer in this corner. */
 body.rf-home .rf-fullscreen { visibility: hidden; }
 
