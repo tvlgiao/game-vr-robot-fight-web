@@ -211,13 +211,13 @@
 
         var config = {
           arguments: [],
-          dataUrl: "Build/932253153bdade8de89148777f07212d.data.unityweb",
-          frameworkUrl: "Build/3499f08a4a7b3e3e849454f25005f0c9.framework.js.unityweb",
-          codeUrl: "Build/6f64b6c10c7c687140e98ba3df27c867.wasm.unityweb",
+          dataUrl: "Build/1d184c5501da4e3a2512321ed30809d6.data.unityweb",
+          frameworkUrl: "Build/4f7fdd34f58a388faf692e762f01b850.framework.js.unityweb",
+          codeUrl: "Build/a1d5fb2fb6e40380ee851d695a9645e3.wasm.unityweb",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "Cowork Game Studio",
           productName: "Iron Jab: Robot Boxing",
-          productVersion: "1.0+96894b11",
+          productVersion: "1.0+141b9858",
           showBanner: showBanner,
           devicePixelRatio: cappedDpr(),
           autoSyncPersistentDataPath: true
@@ -255,7 +255,7 @@
         fullscreen.addEventListener("click", toggleFullscreen);
 
         var script = document.createElement("script");
-        script.src = "Build/b4d6f5e03aadbe4295b6b256078eda3f.loader.js";
+        script.src = "Build/0d5807a183c6ef24ba93c063355ea491.loader.js";
         script.onerror = function () { showError(T.fileFailed + script.src); };
         script.onload = function () {
           if (typeof createUnityInstance !== "function") { showError(T.loaderBroken); return; }
