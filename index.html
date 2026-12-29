@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#0B0E14">
-    <title>Iron Jab: Robot Boxing — play in your browser</title>
+    <title>Robot Boxing League — play in your browser</title>
     <meta id="rf-meta-description" name="description" content="Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. A free preview.">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Iron Jab: Robot Boxing">
-    <meta id="rf-og-title" property="og:title" content="Iron Jab: Robot Boxing">
+    <meta property="og:site_name" content="Robot Boxing League">
+    <meta id="rf-og-title" property="og:title" content="Robot Boxing League">
     <meta id="rf-og-description" property="og:description" content="Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. A free preview.">
     <meta id="rf-og-locale" property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="vi_VN">
@@ -22,12 +22,12 @@
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
-    <canvas id="unity-canvas" tabindex="0" aria-label="Iron Jab: Robot Boxing"></canvas>
+    <canvas id="unity-canvas" tabindex="0" aria-label="Robot Boxing League"></canvas>
 
     <div id="rf-loading" class="rf-screen" role="status" aria-live="polite">
       <div class="rf-brand">
-        <p class="rf-wordmark">IRON JAB</p>
-        <p class="rf-tag">ROBOT BOXING</p>
+        <p class="rf-wordmark">ROBOT BOXING</p>
+        <p class="rf-tag">LEAGUE</p>
         <span class="rf-stripe" aria-hidden="true"></span>
         <p id="rf-tagline" class="rf-tagline">Box a robot that fights back</p>
       </div>
@@ -39,8 +39,8 @@
 
     <div id="rf-error" class="rf-screen" role="alert" hidden>
       <div class="rf-brand rf-brand-small" aria-hidden="true">
-        <p class="rf-wordmark">IRON JAB</p>
-        <p class="rf-tag">ROBOT BOXING</p>
+        <p class="rf-wordmark">ROBOT BOXING</p>
+        <p class="rf-tag">LEAGUE</p>
         <span class="rf-stripe"></span>
       </div>
       <div class="rf-panel">
@@ -79,7 +79,7 @@
         // Plugins/WebGL/DesktopLanguage.jslib mirrors the in-game language to localStorage and calls RobotFightPage.setLanguage; without a stored one the browser language decides, as it does in the game.
         var TEXT = {
           vi: {
-            title: "Iron Jab: Robot Boxing — chơi ngay trên trình duyệt",
+            title: "Robot Boxing League — chơi ngay trên trình duyệt",
             description: "Đấm bốc với robot ngay trên trình duyệt: đấm thẳng, móc, né và thủ bằng bàn phím, tay cầm hoặc màn hình cảm ứng. Bản thử nghiệm miễn phí.",
             locale: "vi_VN", tagline: "Đấm bốc với robot biết đánh trả",
             loading: "Đang tải…", progress: "Tiến độ tải", errorTitle: "Không tải được trò chơi",
@@ -91,7 +91,7 @@
             fileFailed: "Không tải được tệp ", loaderBroken: "Tệp tải trò chơi bị hỏng."
           },
           en: {
-            title: "Iron Jab: Robot Boxing — play in your browser",
+            title: "Robot Boxing League — play in your browser",
             description: "Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. A free preview.",
             locale: "en_US", tagline: "Box a robot that fights back",
             loading: "Loading…", progress: "Loading progress", errorTitle: "The game could not be loaded",
@@ -213,13 +213,13 @@
 
         var config = {
           arguments: [],
-          dataUrl: "Build/77a7b86f2595de62c1e1bf733a968957.data.unityweb",
-          frameworkUrl: "Build/ddc0e7a18c15a235ff718d344439649c.framework.js.unityweb",
-          codeUrl: "Build/b2a7d6b0e2245bcf25f20f6c52ee85fc.wasm.unityweb",
+          dataUrl: "Build/45f63316551ae66532f4f1711a89eb73.data.unityweb",
+          frameworkUrl: "Build/c821487ea4bebb0d3ef36b0b0ff8e42e.framework.js.unityweb",
+          codeUrl: "Build/98ab6af39d8b4a20ec034c7edc33ced0.wasm.unityweb",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "Cowork Game Studio",
-          productName: "Iron Jab: Robot Boxing",
-          productVersion: "1.0+55f04c97",
+          productName: "Robot Boxing League",
+          productVersion: "1.0+59cf0991",
           showBanner: showBanner,
           devicePixelRatio: cappedDpr(),
           autoSyncPersistentDataPath: true
@@ -257,7 +257,7 @@
         fullscreen.addEventListener("click", toggleFullscreen);
 
         var script = document.createElement("script");
-        script.src = "Build/f28d60a802290631365d502d06fb7657.loader.js";
+        script.src = "Build/223b84a6fc36dfe4f91cbebf6bf74b35.loader.js";
         script.onerror = function () { showError(T.fileFailed + script.src); };
         script.onload = function () {
           if (typeof createUnityInstance !== "function") { showError(T.loaderBroken); return; }
