@@ -6,6 +6,15 @@
   font-display: swap;
 }
 
+/* #1809: the wordmark and the buttons in the game's own face, so the page and the game read as one. */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("BarlowCondensed-ExtraBoldItalic.ttf") format("truetype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --rf-bg-top: #0B0E14;
   --rf-bg-bottom: #151A24;
@@ -22,6 +31,7 @@
   --rf-radius: 0.75rem;
   --rf-gap: 1rem;
   --rf-font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --rf-display: "Barlow Condensed", "Arial Narrow", var(--rf-font);
   --rf-wordmark-size: clamp(2.5rem, 8vw, 5.5rem);
   /* #430 QA-10, #639 DS-11: the corner controls grow with the window like the game UI (its height sets the UI scale): 18 px text and a 63 px button at 1920 × 1080 (were 16 and 56), the 12 px and 44 px floors at 1280 × 720 and below. */
   --rf-corner-text: clamp(0.75rem, min(1vw, 1.65vh), 1.25rem);
@@ -80,19 +90,22 @@ html, body {
   margin: calc(var(--rf-wordmark-size) * 0.1) 0 0;
   padding-left: 0.3em;
   color: var(--rf-gold);
-  font-size: calc(var(--rf-wordmark-size) * 0.36);
-  font-weight: 600;
+  font-size: calc(var(--rf-wordmark-size) * 0.45);
+  font-weight: 800;
+  font-family: var(--rf-display);
+  font-style: italic;
   letter-spacing: 0.3em;
   line-height: 1.1;
 }
 
 .rf-wordmark {
   margin: 0;
-  font-size: var(--rf-wordmark-size);
+  font-family: var(--rf-display);
+  font-size: calc(var(--rf-wordmark-size) * 1.2);
+  font-style: italic;
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: 0.02em;
-  -webkit-text-stroke: 0.035em currentColor;
   text-shadow: 0 0.06em 0.12em rgba(0, 0, 0, 0.55);
 }
 
@@ -175,8 +188,8 @@ html, body {
   border-radius: var(--rf-radius);
   background: var(--rf-gold);
   color: var(--rf-on-gold);
-  font: inherit;
-  font-weight: 600;
+  font: italic 800 1.25rem/1.2 var(--rf-display);
+  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -236,7 +249,11 @@ html, body {
   min-height: var(--rf-corner-size);
   padding: 0 0.5rem;
   color: var(--rf-text);
+  font-family: var(--rf-display);
   font-size: var(--rf-corner-text);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
   opacity: 0.45;
   z-index: 2;
 }
