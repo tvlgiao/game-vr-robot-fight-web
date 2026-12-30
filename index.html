@@ -214,13 +214,13 @@
 
         var config = {
           arguments: [],
-          dataUrl: "Build/9e5d881fe80018c7f445871ad544da5f.data.unityweb",
-          frameworkUrl: "Build/780bb57f6621392fe4b7ae97f15e01d8.framework.js.unityweb",
-          codeUrl: "Build/d940405033a78809f08f9c153710e734.wasm.unityweb",
+          dataUrl: "Build/5282c04d436e7981f52a41c6a78b44b4.data.unityweb",
+          frameworkUrl: "Build/6ff87649bebce4f64044b37a2fd131bc.framework.js.unityweb",
+          codeUrl: "Build/989bf688b2ddb77961d74fd1e2a7899a.wasm.unityweb",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "Cowork Game Studio",
           productName: "Robot Boxing League",
-          productVersion: "1.0+6c398a87",
+          productVersion: "1.0+bc60ed5a",
           showBanner: showBanner,
           devicePixelRatio: cappedDpr(),
           autoSyncPersistentDataPath: true
@@ -258,7 +258,7 @@
         fullscreen.addEventListener("click", toggleFullscreen);
 
         var script = document.createElement("script");
-        script.src = "Build/d2b6b932b68ed38259ecfc3e27f3a2d6.loader.js";
+        script.src = "Build/142bb584fc956bfc804b7b6d7f7abd6d.loader.js";
         script.onerror = function () { showError(T.fileFailed + script.src); };
         script.onload = function () {
           if (typeof createUnityInstance !== "function") { showError(T.loaderBroken); return; }
