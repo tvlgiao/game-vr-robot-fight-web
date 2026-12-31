@@ -1,17 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta name="robots" content="noindex">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#0B0E14">
     <title>Robot Boxing League — play in your browser</title>
-    <meta id="rf-meta-description" name="description" content="Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. A free preview.">
+    <meta id="rf-meta-description" name="description" content="Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. Free, no ads.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Robot Boxing League">
     <meta id="rf-og-title" property="og:title" content="Robot Boxing League">
-    <meta id="rf-og-description" property="og:description" content="Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. A free preview.">
+    <meta id="rf-og-description" property="og:description" content="Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. Free, no ads.">
     <meta id="rf-og-locale" property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="vi_VN">
     <meta name="twitter:card" content="summary">
@@ -74,6 +73,9 @@
         var errorDetail = document.getElementById("rf-error-detail");
         var banner = document.getElementById("rf-banner");
         var fullscreen = document.getElementById("rf-fullscreen");
+        // A web game portal's copy (tools/portal/pack.py) has its script here and no Credits link.
+        var credits = document.getElementById("rf-credits");
+        var portal = window.RFPortal || null;
         var instance = null;
         var failed = false;
 
@@ -81,7 +83,7 @@
         var TEXT = {
           vi: {
             title: "Robot Boxing League — chơi ngay trên trình duyệt",
-            description: "Đấm bốc với robot ngay trên trình duyệt: đấm thẳng, móc, né và thủ bằng bàn phím, tay cầm hoặc màn hình cảm ứng. Bản thử nghiệm miễn phí.",
+            description: "Đấm bốc với robot ngay trên trình duyệt: đấm thẳng, móc, né và thủ bằng bàn phím, tay cầm hoặc màn hình cảm ứng. Miễn phí, không quảng cáo.",
             locale: "vi_VN", tagline: "Đấm bốc với robot biết đánh trả",
             loading: "Đang tải…", progress: "Tiến độ tải", errorTitle: "Không tải được trò chơi",
             errorText: "Hãy tải lại trang. Nếu vẫn lỗi, hãy dùng Chrome, Edge hoặc Firefox bản mới trên máy tính có hỗ trợ WebGL 2.",
@@ -93,7 +95,7 @@
           },
           en: {
             title: "Robot Boxing League — play in your browser",
-            description: "Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. A free preview.",
+            description: "Robot boxing in your browser: throw straights and hooks, slip and guard with a keyboard, a gamepad or a touch screen. Free, no ads.",
             locale: "en_US", tagline: "Box a robot that fights back",
             loading: "Loading…", progress: "Loading progress", errorTitle: "The game could not be loaded",
             errorText: "Reload the page. If it still fails, use a recent Chrome, Edge or Firefox on a computer with WebGL 2 support.",
@@ -107,11 +109,11 @@
 
         function pickLanguage() {
           try {
-            var stored = window.localStorage.getItem("rf.language");
+            var stored = portal && portal.saves ? null : window.localStorage.getItem("rf.language");
             if (stored === "vi" || stored === "en") return stored;
           } catch (e) { }
           var nav = "";
-          try { nav = String(navigator.language || ""); } catch (e) { }
+          try { nav = String((portal && portal.language) || navigator.language || ""); } catch (e) { }
           return /^vi/i.test(nav) ? "vi" : "en";
         }
 
@@ -137,8 +139,10 @@
           setText("rf-reload", T.reload);
           fullscreen.setAttribute("aria-label", T.fullscreen);
           fullscreen.title = T.fullscreen;
-          setText("rf-credits", T.credits);
-          document.getElementById("rf-credits").setAttribute("href", code === "en" ? "credits.html#en" : "credits.html");
+          if (credits) {
+            credits.textContent = T.credits;
+            credits.setAttribute("href", code === "en" ? "credits.html#en" : "credits.html");
+          }
         }
 
         // #430 QA2-1: the in-game Fullscreen row (Plugins/WebGL/DesktopFullscreen.jslib) uses the button's own toggle, so a refusal shows the note instead of Unity's error alert.
@@ -214,13 +218,13 @@
 
         var config = {
           arguments: [],
-          dataUrl: "Build/4d52dd5b42348150dc33869a7f124c5a.data.unityweb",
-          frameworkUrl: "Build/6ff87649bebce4f64044b37a2fd131bc.framework.js.unityweb",
-          codeUrl: "Build/0d2ae6daabb9ef13ff5756dea556561a.wasm.unityweb",
+          dataUrl: "Build/413820ef8ac30ccb84fe62883aca72e2.data.unityweb",
+          frameworkUrl: "Build/0a7de5ef9089ce0ad722210364eec788.framework.js.unityweb",
+          codeUrl: "Build/ea337c39c740970b9fad16170055dcd5.wasm.unityweb",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "Cowork Game Studio",
           productName: "Robot Boxing League",
-          productVersion: "1.0+0ae3ed13",
+          productVersion: "1.0+fa5ccd6b",
           showBanner: showBanner,
           devicePixelRatio: cappedDpr(),
           autoSyncPersistentDataPath: true
@@ -258,7 +262,7 @@
         fullscreen.addEventListener("click", toggleFullscreen);
 
         var script = document.createElement("script");
-        script.src = "Build/7fea41c4bedc7368aa6d0f6f632819d6.loader.js";
+        script.src = "Build/3fff237bacfeb576e62900f71f8e489a.loader.js";
         script.onerror = function () { showError(T.fileFailed + script.src); };
         script.onload = function () {
           if (typeof createUnityInstance !== "function") { showError(T.loaderBroken); return; }
@@ -269,6 +273,7 @@
               barFill.style.transform = "scaleX(" + progress + ")";
               bar.setAttribute("aria-valuenow", String(p));
               percent.textContent = p + "%";
+              if (portal) portal.progress(progress);
             });
           } catch (e) {
             showError(e && e.message ? e.message : e);
@@ -278,11 +283,23 @@
             if (failed) return;
             instance = unityInstance;
             loading.hidden = true;
-            fullscreen.hidden = false;
+            fullscreen.hidden = !!(portal && portal.noFullscreen);
             focusGame();
           }).catch(function (e) { showError(e && e.message ? e.message : e); });
         };
-        document.body.appendChild(script);
+        function load() { document.body.appendChild(script); }
+
+        // A portal's SDK answers (or is given up) before anything is loaded or drawn.
+        if (portal) {
+          loading.hidden = true;
+          portal.ready.then(function () {
+            loading.hidden = false;
+            applyLanguage(pickLanguage());
+            load();
+          });
+        } else {
+          load();
+        }
       })();
     </script>
   </body>

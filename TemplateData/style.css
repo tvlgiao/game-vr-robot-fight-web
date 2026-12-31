@@ -50,6 +50,9 @@ html, body {
   background-color: var(--rf-bg-top);
   color: var(--rf-text);
   font-family: var(--rf-font);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 [hidden] { display: none !important; }
